@@ -1,0 +1,902 @@
+<!doctype html>
+<link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet"
+/>
+<style>
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    :root {
+        --navy: #0d1b2a;
+        --ink: #162032;
+        --teal: #1a4a5a;
+        --gold: #c9963a;
+        --gold-lt: #e8b86d;
+        --cream: #f5f0e8;
+        --paper: #fdfaf5;
+        --text: #2c3e50;
+        --muted: #6b7a8d;
+        --border: #ddd6c8;
+        --white: #ffffff;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--paper);
+        color: var(--text);
+        line-height: 1.75;
+        font-size: 16px;
+    }
+
+    /* ── TOP BANNER ── */
+    .top-bar {
+        background: var(--navy);
+        color: rgba(255, 255, 255, 0.55);
+        text-align: center;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        padding: 0.45rem 1rem;
+    }
+
+    /* ── HEADER ── */
+    header {
+        background: var(--ink);
+        position: relative;
+        overflow: hidden;
+        padding: 4rem 1.5rem 3.5rem;
+        text-align: center;
+    }
+    header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 80% at 20% 50%, rgba(26, 74, 90, 0.55) 0%, transparent 70%),
+            radial-gradient(ellipse 50% 60% at 80% 30%, rgba(201, 150, 58, 0.12) 0%, transparent 65%);
+    }
+    header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .header-inner {
+        position: relative;
+        max-width: 780px;
+        margin: 0 auto;
+    }
+
+    .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: rgba(201, 150, 58, 0.15);
+        border: 1px solid rgba(201, 150, 58, 0.35);
+        color: var(--gold-lt);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.35rem 0.85rem;
+        border-radius: 2rem;
+        margin-bottom: 1.4rem;
+        animation: fadeUp 0.6s ease both;
+    }
+    .header-badge svg {
+        width: 13px;
+        height: 13px;
+        fill: currentColor;
+    }
+
+    header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.2;
+        margin-bottom: 0.9rem;
+        animation: fadeUp 0.6s 0.1s ease both;
+    }
+    header h1 span {
+        color: var(--gold-lt);
+    }
+
+    .header-meta {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .header-meta p {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+    .header-meta p strong {
+        color: rgba(255, 255, 255, 0.75);
+        font-weight: 500;
+    }
+    .header-meta svg {
+        width: 13px;
+        height: 13px;
+        fill: none;
+        stroke: var(--gold);
+        stroke-width: 1.8;
+    }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 1.25rem 5rem;
+    }
+
+    /* ── TOC ── */
+    .toc-card {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--gold);
+        border-radius: 8px;
+        padding: 1.6rem 2rem;
+        margin: 2.5rem 0;
+        animation: fadeUp 0.5s 0.3s ease both;
+    }
+    .toc-card h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        color: var(--teal);
+        margin-bottom: 1rem;
+        letter-spacing: 0.03em;
+    }
+    .toc-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 0.35rem 0.8rem;
+        list-style: none;
+    }
+    .toc-list a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.2rem 0;
+        transition: color 0.2s;
+    }
+    .toc-list a::before {
+        content: "";
+        display: block;
+        width: 5px;
+        height: 5px;
+        background: var(--gold);
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .toc-list a:hover {
+        color: var(--gold);
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+        animation: fadeUp 0.5s ease both;
+        animation-play-state: paused;
+    }
+    .section.visible {
+        animation-play-state: running;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+    }
+    .section-num {
+        background: var(--navy);
+        color: var(--gold-lt);
+        font-family: "Playfair Display", serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .section h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        color: var(--ink);
+        font-weight: 700;
+    }
+    .section-divider {
+        height: 1px;
+        background: linear-gradient(90deg, var(--border), transparent);
+        margin: 0.6rem 0 1.2rem;
+    }
+
+    .section p,
+    .section li {
+        font-size: 0.95rem;
+        color: var(--text);
+    }
+    .section p + p {
+        margin-top: 0.85rem;
+    }
+
+    .section h3 {
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--teal);
+        margin: 1.4rem 0 0.5rem;
+    }
+
+    /* Lists */
+    .policy-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .policy-list li {
+        padding-left: 1.3rem;
+        position: relative;
+    }
+    .policy-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.65em;
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        border-radius: 50%;
+    }
+    .policy-list li strong {
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    /* ── TABLES ── */
+    .table-wrap {
+        overflow-x: auto;
+        margin: 1.2rem 0;
+        border-radius: 8px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+    }
+    thead tr {
+        background: var(--navy);
+        color: var(--white);
+    }
+    thead th {
+        padding: 0.75rem 1.1rem;
+        text-align: left;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        font-size: 0.82rem;
+    }
+    tbody tr:nth-child(odd) {
+        background: var(--white);
+    }
+    tbody tr:nth-child(even) {
+        background: var(--cream);
+    }
+    tbody tr:hover {
+        background: rgba(201, 150, 58, 0.1);
+    }
+    tbody td {
+        padding: 0.7rem 1.1rem;
+        color: var(--text);
+        border-bottom: 1px solid var(--border);
+    }
+    tbody td a {
+        color: var(--gold);
+        text-decoration: none;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+    tbody td a:hover {
+        text-decoration: underline;
+    }
+
+    /* ── HIGHLIGHT BLOCKS ── */
+    .info-block {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--teal);
+        border-radius: 6px;
+        padding: 1rem 1.3rem;
+        margin: 1rem 0;
+        font-size: 0.9rem;
+    }
+    .warn-block {
+        background: #fff8ed;
+        border: 1px solid #f0d9a8;
+        border-left: 4px solid var(--gold);
+        border-radius: 6px;
+        padding: 1rem 1.3rem;
+        margin: 1rem 0;
+        font-size: 0.9rem;
+    }
+
+    /* ── RIGHTS GRID ── */
+    .rights-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1.2rem;
+    }
+    .right-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--gold);
+        border-radius: 8px;
+        padding: 1.1rem 1.2rem;
+    }
+    .right-card .icon {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    .right-card h4 {
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--ink);
+        margin-bottom: 0.3rem;
+    }
+    .right-card p {
+        font-size: 0.82rem;
+        color: var(--muted);
+        line-height: 1.5;
+    }
+
+    /* ── CONTACT BOX ── */
+    .contact-box {
+        background: var(--navy);
+        border-radius: 12px;
+        padding: 2.2rem 2rem;
+        margin-top: 3rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .contact-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(201, 150, 58, 0.15), transparent 70%);
+    }
+    .contact-box > * {
+        position: relative;
+    }
+    .contact-box h2 {
+        font-family: "Playfair Display", serif;
+        color: var(--white);
+        font-size: 1.45rem;
+        margin-bottom: 0.5rem;
+    }
+    .contact-box p {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.9rem;
+        margin-bottom: 1.4rem;
+    }
+    .contact-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(201, 150, 58, 0.2);
+        border: 1px solid rgba(201, 150, 58, 0.4);
+        color: var(--gold-lt);
+        padding: 0.55rem 1.3rem;
+        border-radius: 2rem;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition:
+            background 0.2s,
+            border-color 0.2s;
+    }
+    .contact-pill:hover {
+        background: rgba(201, 150, 58, 0.32);
+        border-color: rgba(201, 150, 58, 0.7);
+    }
+    .contact-meta {
+        margin-top: 1.1rem;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+        text-align: center;
+        padding: 1.8rem 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+    footer span {
+        color: var(--gold);
+    }
+
+    /* ── STICKY PROGRESS ── */
+    #progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+        width: 0%;
+        z-index: 9999;
+        transition: width 0.1s linear;
+    }
+
+    /* ── BACK TO TOP ── */
+    #back-top {
+        position: fixed;
+        bottom: 1.8rem;
+        right: 1.8rem;
+        width: 42px;
+        height: 42px;
+        background: var(--navy);
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        z-index: 100;
+    }
+    #back-top.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    #back-top svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--gold-lt);
+        fill: none;
+        stroke-width: 2.5;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+        header {
+            padding: 3rem 1rem 2.5rem;
+        }
+        .toc-card {
+            padding: 1.2rem 1.2rem;
+        }
+        .toc-list {
+            grid-template-columns: 1fr;
+        }
+        .section {
+            margin-top: 0rem;
+        }
+        .rights-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .contact-box {
+            padding: 1.6rem 1.2rem;
+        }
+        thead th,
+        tbody td {
+            padding: 0.6rem 0.8rem;
+        }
+    }
+</style>
+
+<div id="progress-bar"></div>
+
+<!-- TOP BAR -->
+<div class="top-bar">RightPath IAS · Android Application</div>
+
+<!-- HEADER -->
+<header>
+    <div class="header-inner">
+        <div class="header-badge">
+            <svg viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+            Privacy Policy
+        </div>
+        <h1>Your Privacy <span>Matters</span></h1>
+    </div>
+</header>
+
+<div class="page-wrap">
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc-card" aria-label="Table of contents">
+        <h2>📋 Table of Contents</h2>
+        <ul class="toc-list">
+            <li><a href="#s1">1. Introduction</a></li>
+            <li><a href="#s2">2. Information We Collect</a></li>
+            <li><a href="#s3">3. How We Use Your Information</a></li>
+            <li><a href="#s4">4. Third-Party Services</a></li>
+            <li><a href="#s5">5. Data Retention</a></li>
+            <li><a href="#s6">6. Data Security</a></li>
+            <li><a href="#s7">7. Children's Privacy</a></li>
+            <li><a href="#s8">8. Your Rights</a></li>
+            <li><a href="#s9">9. Changes to This Policy</a></li>
+            <li><a href="#s10">10. Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECTION 1 -->
+    <section id="s1" class="section">
+        <div class="section-header">
+            <div class="section-num">1</div>
+            <h2>Introduction</h2>
+        </div>
+        <div class="section-divider"></div>
+        <p>
+            RightPath IAS ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains
+            how we collect, use, and share information when you use our Android application
+            <strong>RightPath IAS</strong> (the "App").
+        </p>
+        <div class="warn-block">By using the App, you agree to this Privacy Policy.</div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="s2" class="section">
+        <div class="section-header">
+            <div class="section-num">2</div>
+            <h2>Information We Collect</h2>
+        </div>
+        <div class="section-divider"></div>
+
+        <h3>2.1 Information You Provide</h3>
+        <ul class="policy-list">
+            <li>
+                <strong>Google Account (Sign-In):</strong> When you sign in with Google, we collect your name, email
+                address, and profile photo provided by Google. We do not collect your Google password.
+            </li>
+        </ul>
+
+        <h3>2.2 Information Collected Automatically</h3>
+        <ul class="policy-list">
+            <li>
+                <strong>Usage Analytics:</strong> We use <strong>Firebase Analytics</strong> to understand how users
+                interact with the App (e.g., which screens are visited, how long content is read). This data is
+                anonymised and aggregated.
+            </li>
+            <li>
+                <strong>Crash Reports:</strong> We use <strong>Firebase Crashlytics</strong> to automatically collect
+                crash logs and diagnostic data when the App encounters an error. This helps us fix bugs and improve
+                stability.
+            </li>
+            <li>
+                <strong>Advertising Data:</strong> We use <strong>Google AdMob</strong> to display advertisements. AdMob
+                may collect and use your device's Advertising ID (GAID), IP address, and general location to serve
+                personalised or contextual ads. Please see
+                <a href="https://policies.google.com/privacy" target="_blank" style="color: var(--gold)"
+                    >Google's Privacy Policy</a
+                >
+                for full details.
+            </li>
+        </ul>
+
+        <h3>2.3 Information Stored Locally On Your Device</h3>
+        <ul class="policy-list">
+            <li>
+                <strong>Bookmarks:</strong> Articles you bookmark are stored locally on your device using Android's
+                SharedPreferences. This data is not uploaded to our servers.
+            </li>
+            <li><strong>App Preferences:</strong> Settings such as theme mode are stored locally on your device.</li>
+        </ul>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="s3" class="section">
+        <div class="section-header">
+            <div class="section-num">3</div>
+            <h2>How We Use Your Information</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Purpose</th>
+                        <th>Data Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>User authentication and account management</td>
+                        <td>Google account (name, email, photo)</td>
+                    </tr>
+                    <tr>
+                        <td>Displaying personalised or contextual ads</td>
+                        <td>Advertising ID (via AdMob)</td>
+                    </tr>
+                    <tr>
+                        <td>Improving app performance and fixing crashes</td>
+                        <td>Crashlytics diagnostic data</td>
+                    </tr>
+                    <tr>
+                        <td>Understanding usage patterns</td>
+                        <td>Firebase Analytics data</td>
+                    </tr>
+                    <tr>
+                        <td>Offline access to saved articles</td>
+                        <td>Locally stored bookmarks</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="info-block">
+            We do <strong>not</strong> sell, rent, or trade your personal information to any third party.
+        </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="s4" class="section">
+        <div class="section-header">
+            <div class="section-num">4</div>
+            <h2>Third-Party Services</h2>
+        </div>
+        <div class="section-divider"></div>
+        <p>The App uses the following third-party services, each governed by their own privacy policies:</p>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Purpose</th>
+                        <th>Privacy Policy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Firebase Auth</td>
+                        <td>User authentication</td>
+                        <td>
+                            <a href="https://firebase.google.com/support/privacy" target="_blank">View Policy ↗</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Analytics</td>
+                        <td>Usage analytics</td>
+                        <td>
+                            <a href="https://firebase.google.com/support/privacy" target="_blank">View Policy ↗</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Crashlytics</td>
+                        <td>Crash reporting</td>
+                        <td>
+                            <a href="https://firebase.google.com/support/privacy" target="_blank">View Policy ↗</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Google AdMob</td>
+                        <td>Advertising</td>
+                        <td><a href="https://policies.google.com/privacy" target="_blank">View Policy ↗</a></td>
+                    </tr>
+                    <tr>
+                        <td>Google Sign-In</td>
+                        <td>Authentication</td>
+                        <td><a href="https://policies.google.com/privacy" target="_blank">View Policy ↗</a></td>
+                    </tr>
+                    <tr>
+                        <td>Google Translate API</td>
+                        <td>Tamil/English translation</td>
+                        <td><a href="https://policies.google.com/privacy" target="_blank">View Policy ↗</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="s5" class="section">
+        <div class="section-header">
+            <div class="section-num">5</div>
+            <h2>Data Retention</h2>
+        </div>
+        <div class="section-divider"></div>
+        <ul class="policy-list">
+            <li>
+                <strong>Account data:</strong> Retained while your account is active. You may delete your account at any
+                time from the Profile section inside the App, which will permanently remove your data from our systems.
+            </li>
+            <li>
+                <strong>Analytics and crash data:</strong> Retained for up to 14 months by Firebase, as per Google's
+                data retention policy.
+            </li>
+            <li>
+                <strong>Local data (bookmarks):</strong> Stored only on your device. Uninstalling the App will delete
+                all locally stored data.
+            </li>
+        </ul>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="s6" class="section">
+        <div class="section-header">
+            <div class="section-num">6</div>
+            <h2>Data Security</h2>
+        </div>
+        <div class="section-divider"></div>
+        <p>
+            We take reasonable measures to protect your personal information. Your authentication is handled securely by
+            Google Firebase, which uses industry-standard encryption. We do not store passwords or payment information.
+        </p>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="s7" class="section">
+        <div class="section-header">
+            <div class="section-num">7</div>
+            <h2>Children's Privacy</h2>
+        </div>
+        <div class="section-divider"></div>
+        <p>
+            The App is not directed at children under the age of 13. We do not knowingly collect personal information
+            from children.
+        </p>
+        <div class="info-block">
+            If you believe a child has provided us with personal information, please contact us and we will delete it
+            promptly.
+        </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="s8" class="section">
+        <div class="section-header">
+            <div class="section-num">8</div>
+            <h2>Your Rights</h2>
+        </div>
+        <div class="section-divider"></div>
+        <p>You have the following rights regarding your personal data:</p>
+        <div class="rights-grid">
+            <div class="right-card">
+                <span class="icon">🔍</span>
+                <h4>Access</h4>
+                <p>Request access to the personal information we hold about you.</p>
+            </div>
+            <div class="right-card">
+                <span class="icon">🗑️</span>
+                <h4>Delete</h4>
+                <p>Delete your account and associated data via Profile → Delete Account in the App.</p>
+            </div>
+            <div class="right-card">
+                <span class="icon">🚫</span>
+                <h4>Opt Out of Ads</h4>
+                <p>Reset your Advertising ID via Android Settings → Privacy → Ads.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section id="s9" class="section">
+        <div class="section-header">
+            <div class="section-num">9</div>
+            <h2>Changes to This Policy</h2>
+        </div>
+        <div class="section-divider"></div>
+        <p>
+            We may update this Privacy Policy from time to time. We will notify you of material changes by updating the
+            "Last Updated" date above. Continued use of the App after changes constitutes acceptance of the updated
+            policy.
+        </p>
+    </section>
+
+    <!-- SECTION 10 -->
+    <section id="s10" class="section">
+        <div class="section-header">
+            <div class="section-num">10</div>
+            <h2>Contact Us</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="contact-box">
+            <h2>Have Questions?</h2>
+            <p>We're here to help. Reach out to us with any concerns about this policy or how your data is handled.</p>
+            <a href="mailto:pymohantsi@gmail.com" class="contact-pill">
+                <svg
+                    style="width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2"
+                    viewbox="0 0 24 24"
+                >
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <polyline points="2,4 12,13 22,4" />
+                </svg>
+                pymohantsi@gmail.com
+            </a>
+        </div>
+    </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        © 2026 <span>RightPath IAS</span>. All rights reserved. ·
+        <a href="mailto:pymohantsi@gmail.com" style="color: var(--gold); text-decoration: none">pymohantsi@gmail.com</a>
+    </p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewbox="0 0 24 24"><polyline points="18 15 12 9 6 15" /></svg>
+</button>
+
+<script>
+    // Progress bar
+    const bar = document.getElementById("progress-bar");
+    window.addEventListener("scroll", () => {
+        const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        bar.style.width = Math.min(pct, 100) + "%";
+    });
+
+    // Back to top
+    const btn = document.getElementById("back-top");
+    window.addEventListener("scroll", () => {
+        btn.classList.toggle("show", window.scrollY > 400);
+    });
+
+    // Intersection observer for section animations
+    const sections = document.querySelectorAll(".section");
+    const obs = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((e) => {
+                if (e.isIntersecting) e.target.classList.add("visible");
+            });
+        },
+        { threshold: 0.07 }
+    );
+    sections.forEach((s) => obs.observe(s));
+</script>
+
+<script>
+    // RightPath IAS Deep Link Redirect
+    var urlParams = new URLSearchParams(window.location.search);
+    var postId = urlParams.get("postId");
+
+    if (postId) {
+        // If a user clicks a shared link, instantly open the App
+        var playStoreUrl = encodeURIComponent(
+            "https://play.google.com/store/apps/details?id=com.vp_sing.rightpath_ias"
+        );
+        var intentUrl =
+            "intent://rightpath-ias-privacy-policy.blogspot.com/?postId=" +
+            postId +
+            "#Intent;scheme=https;package=com.vp_sing.rightpath_ias;S.browser_fallback_url=" +
+            playStoreUrl +
+            ";end;";
+        window.location.replace(intentUrl);
+    }
+</script>
